@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en"><head><script src="/_sdk/telemetry_sdk.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudentLaunch</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #15352c;
+      --moss: #2f6f56;
+      --sage: #dbe8db;
+      --cream: #f7f3ea;
+      --lime: #c7ed8d;
+      --sand: #eadfcf;
+      --muted: #6d7c73;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--ink);
+      width: 100%;
+    }
+
+    .heading-font { font-family: 'Fraunces', serif; }
+
+    .hero-pattern {
+      background:
+        radial-gradient(circle at 18% 20%, rgba(199,237,141,.22) 0 9%, transparent 10%),
+        radial-gradient(circle at 85% 30%, rgba(47,111,86,.12) 0 12%, transparent 13%),
+        linear-gradient(135deg, rgba(247,243,234,.96), rgba(247,243,234,.98));
+    }
+
+    .hero-image-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 22px -18px -22px 22px;
+      border-radius: 30px;
+      background: var(--lime);
+      z-index: 0;
+    }
+
+    .hero-image-wrap::after {
+      content: "";
+      position: absolute;
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      border: 2px solid rgba(21,53,44,.28);
+      right: -42px;
+      top: -30px;
+      z-index: 0;
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: fadeUp .8s ease forwards;
+    }
+
+    .delay-1 { animation-delay: .08s; }
+    .delay-2 { animation-delay: .18s; }
+    .delay-3 { animation-delay: .28s; }
+    .delay-4 { animation-delay: .38s; }
+    .delay-5 { animation-delay: .48s; }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .feature-card {
+      transition: transform .28s ease, box-shadow .28s ease;
+      cursor: pointer;
+    }
+
+    .feature-card:hover,
+    .feature-card:focus-visible {
+      transform: translateY(-8px);
+      box-shadow: 0 22px 45px rgba(21,53,44,.12);
+    }
+
+    .feature-card img {
+      transition: transform .45s ease;
+    }
+
+    .feature-card:hover img,
+    .feature-card:focus-visible img {
+      transform: scale(1.05);
+    }
+
+    .focus-ring:focus-visible,
+    .feature-card:focus-visible {
+      outline: 3px solid rgba(47,111,86,.35);
+      outline-offset: 3px;
+    }
+
+    .page-view {
+      display: none;
+    }
+
+    .page-view.is-active {
+      display: block;
+    }
+
+    .detail-hero {
+      background:
+        radial-gradient(circle at 88% 12%, rgba(199,237,141,.25) 0 10%, transparent 11%),
+        linear-gradient(135deg, rgba(247,243,234,1), rgba(243,240,232,1));
+    }
+
+    .detail-image-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 18px -16px -18px 18px;
+      border-radius: 26px;
+      background: var(--lime);
+      z-index: 0;
+    }
+
+    .mini-card {
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .mini-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 35px rgba(21,53,44,.08);
+    }
+
+    @media (max-width: 900px) {
+      .hero-image-wrap::after { display: none; }
+    }
+  </style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/resizing_sdk.js" type="text/javascript"></script>
+ </head>
+ <body data-template-id="__page-root" class="w-full" style="background: rgb(247, 243, 234);">
+  <header class="w-full px-5 md:px-8 lg:px-12 py-5">
+   <div class="max-w-7xl mx-auto flex items-center justify-between gap-5"><a href="#home" class="no-underline"> <span data-template-id="brand-name" class="canva-text heading-font font-semibold tracking-tight" style="color: rgb(21, 53, 44); font-weight: 700; font-style: normal; font-size: 28px;">StudentLaunch</span> </a>
+    <nav class="hidden md:flex items-center gap-8" aria-label="Primary navigation"><a href="#home" data-template-id="nav-link-1" class="canva-link text-sm font-medium hover:opacity-70 transition" style="color: rgb(53, 88, 76); font-weight: 500; font-style: normal; font-size: 16px;">Explore</a> <a href="#home" data-template-id="nav-link-2" class="canva-link text-sm font-medium hover:opacity-70 transition" style="color: rgb(53, 88, 76); font-weight: 500; font-style: normal; font-size: 16px;">Stories</a> <a href="#home" data-template-id="nav-link-3" class="canva-link text-sm font-medium hover:opacity-70 transition" style="color: rgb(53, 88, 76); font-weight: 500; font-style: normal; font-size: 16px;">Resources</a>
+    </nav><button id="headerCta" type="button" data-template-id="header-cta" class="canva-button focus-ring hidden sm:inline-flex items-center gap-2 rounded-full px-5 py-3 font-semibold transition hover:-translate-y-0.5" style="background: rgb(21, 53, 44); color: rgb(255, 255, 255); font-weight: 600; font-style: normal; font-size: 16px;">Get Started</button>
+   </div>
+  </header>
+  <main>
+   <div id="homeView" class="page-view is-active">
+    <section class="hero-pattern w-full px-5 md:px-8 lg:px-12 pt-12 pb-20 md:pt-16 md:pb-24">
+     <div class="max-w-7xl mx-auto grid lg:grid-cols-[1.02fr_.98fr] gap-12 lg:gap-16 items-center">
+      <div class="max-w-2xl">
+       <div data-template-id="hero-eyebrow" class="canva-text inline-flex items-center rounded-full px-4 py-2 text-sm font-semibold tracking-wide uppercase fade-up delay-1" style="background: rgb(228, 239, 217); color: rgb(47, 111, 86); font-weight: 700; font-style: normal; font-size: 16px;">Your next step starts here</div>
+       <h1 data-template-id="hero-title" class="canva-text heading-font mt-6 leading-[1.03] tracking-[-0.04em] fade-up delay-2" style="color: rgb(21, 53, 44); font-weight: 700; font-style: normal; font-size: 66px; line-height: 1.02;">Big futures begin with one curious question.</h1>
+       <p data-template-id="hero-description" class="canva-text mt-6 max-w-xl leading-8 fade-up delay-3" style="color: rgb(92, 112, 102); font-weight: 400; font-style: normal; font-size: 19px; line-height: 1.6;">Discover business ideas, career paths, and scholarship opportunities that actually fit who you are and where you want to go.</p>
+       <div class="mt-9 flex flex-col sm:flex-row gap-4 items-start sm:items-center fade-up delay-4"><button id="quizButton" type="button" data-template-id="hero-cta" class="canva-button focus-ring inline-flex items-center gap-3 rounded-full px-7 py-4 font-semibold transition hover:-translate-y-0.5 hover:shadow-lg" style="background: rgb(47, 111, 86); color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 17px;">Take the Quiz</button>
+        <div class="flex items-center gap-3">
+         <div class="flex -space-x-2">
+          <div class="w-8 h-8 rounded-full bg-[#d2e9d4] border-2 border-[#f7f3ea] flex items-center justify-center text-[11px] font-semibold">
+           J
+          </div>
+          <div class="w-8 h-8 rounded-full bg-[#f0d8be] border-2 border-[#f7f3ea] flex items-center justify-center text-[11px] font-semibold">
+           M
+          </div>
+          <div class="w-8 h-8 rounded-full bg-[#cdd8f0] border-2 border-[#f7f3ea] flex items-center justify-center text-[11px] font-semibold">
+           A
+          </div>
+         </div>
+         <p data-template-id="hero-proof" class="canva-text text-sm" style="color: rgb(111, 127, 118); font-weight: 400; font-style: normal; font-size: 14px;">Join 12,000+ students exploring what’s next</p>
+        </div>
+       </div>
+      </div>
+      <div class="relative hero-image-wrap fade-up delay-5">
+       <div class="relative z-10 overflow-hidden rounded-[30px] shadow-[0_24px_60px_rgba(21,53,44,.16)]"><img data-template-id="hero-image" loading="lazy" class="canva-image w-full h-[500px] md:h-[560px] object-cover" src="https://images.pexels.com/photos/7683902/pexels-photo-7683902.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280" alt="A diverse group of college students studying together outside a modern building.">
+       </div>
+       <div data-template-id="hero-floating-card" class="canva-card absolute z-20 left-[-14px] md:left-[-28px] bottom-8 rounded-2xl px-5 py-4 shadow-xl backdrop-blur-sm" style="background: rgba(255, 255, 255, 0.9);">
+        <div class="flex items-center gap-3">
+         <div class="w-11 h-11 rounded-full bg-[#e6f7c7] flex items-center justify-center"><i data-lucide="sparkles" class="w-5 h-5 text-[#2f6f56]"></i>
+         </div>
+         <div>
+          <p data-template-id="hero-card-label" class="canva-text text-xs uppercase tracking-[.16em] font-semibold" style="color: rgb(123, 140, 130); font-weight: 700; font-style: normal; font-size: 10px;">New match</p>
+          <p data-template-id="hero-card-text" class="canva-text font-semibold" style="color: rgb(21, 53, 44); font-weight: 700; font-style: normal; font-size: 15px;">Social impact founder</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+    <section id="discover" class="w-full px-5 md:px-8 lg:px-12 py-20 md:py-24">
+     <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12">
+       <div class="max-w-2xl">
+        <p data-template-id="features-eyebrow" class="canva-text uppercase tracking-[.18em] font-semibold text-sm mb-4" style="color: rgb(47, 111, 86); font-weight: 700; font-style: normal; font-size: 16px;">Find your direction</p>
+        <h2 data-template-id="features-title" class="canva-text heading-font tracking-[-0.03em] leading-tight" style="color: rgb(21, 53, 44); font-weight: 700; font-style: normal; font-size: 48px; line-height: 1.08;">Explore paths made for your kind of ambition.</h2>
+       </div>
+       <p data-template-id="features-description" class="canva-text max-w-md leading-7" style="color: rgb(104, 121, 112); font-weight: 400; font-style: normal; font-size: 17px; line-height: 1.6;">Whether you’re dreaming bigger, planning smarter, or just figuring things out, StudentLaunch gives you a better place to begin.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+       <article data-route="business-ideas" tabindex="0" role="button" aria-label="Open Business Ideas page" data-template-id="card-1" class="canva-card feature-card rounded-[24px] overflow-hidden" style="background: rgb(255, 253, 248);">
+        <div class="overflow-hidden h-56"><img data-template-id="card-1-image" loading="lazy" class="canva-image w-full h-full object-cover" src="https://images.pexels.com/photos/7413872/pexels-photo-7413872.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Two young entrepreneurs brainstorm ideas in a modern office setting, fostering innovation and collaboration.">
+        </div>
+        <div class="p-6">
+         <div class="flex items-center justify-between gap-4 mb-5">
+          <p data-template-id="card-1-label" class="canva-text uppercase tracking-[.16em] text-xs font-semibold" style="color: rgb(120, 144, 127); font-weight: 700; font-style: normal; font-size: 11px;">Build</p><span class="w-10 h-10 rounded-full bg-[#e9f4d4] flex items-center justify-center"> <i data-lucide="lightbulb" class="w-5 h-5 text-[#2f6f56]"></i> </span>
+         </div>
+         <h3 data-template-id="card-1-title" class="canva-text heading-font leading-tight" style="color: rgb(21, 53, 44); font-weight: 700; font-style: normal; font-size: 30px;">Business Ideas</h3>
+         <p data-template-id="card-1-description" class="canva-text mt-3 leading-7" style="color: rgb(105, 121, 111); font-weight: 400; font-style: normal; font-size: 16px; line-height: 1.55;">Turn your interests into original ideas, side hustles, and ventures worth exploring.</p>
+         <div class="mt-6 flex items-center gap-2 text-[#2f6f56] font-semibold text-sm"><span data-template-id="card-1-link" class="canva-text" style="color: rgb(47, 111, 86); font-weight: 700; font-style: normal; font-size: 14px;">Explore ideas</span> <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+         </div>
+        </div>
+       </article>
+       <article data-route="career-match" tabindex="0" role="button" aria-label="Open Career Match page" data-template-id="card-2" class="canva-card feature-card rounded-[24px] overflow-hidden" style="background: rgb(255, 253, 248);">
+        <div class="overflow-hidden h-56"><img data-template-id="card-2-image" loading="lazy" class="canva-image w-full h-full object-cover" src="https://images.pexels.com/photos/9488837/pexels-photo-9488837.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="A close-up of two people shaking hands in a professional setting by a bookshelf.">
+        </div>
+        <div class="p-6">
+         <div class="flex items-center justify-between gap-4 mb-5">
+          <p data-template-id="card-2-label" class="canva-text uppercase tracking-[.16em] text-xs font-semibold" style="color: rgb(120, 144, 127); font-weight: 700; font-style: normal; font-size: 11px;">Discover</p><span class="w-10 h-10 rounded-full bg-[#e9f4d4] flex items-center justify-center"> <i data-lucide="compass" class="w-5 h-5 text-[#2f6f56]"></i> </span>
+         </div>
+         <h3 data-template-id="card-2-title" class="canva-text heading-font leading-tight" style="color: rgb(21, 53, 44); font-weight: 700; font-style: normal; font-size: 30px;">Career Match</h3>
+         <p data-template-id="card-2-description" class="canva-text mt-3 leading-7" style="color: rgb(105, 121, 111); font-weight: 400; font-style: normal; font-size: 16px; line-height: 1.55;">Find career paths that line up with your strengths, values, and future goals.</p>
+         <div class="mt-6 flex items-center gap-2 text-[#2f6f56] font-semibold text-sm"><span data-template-id="card-2-link" class="canva-text" style="color: rgb(47, 111, 86); font-weight: 700; font-style: normal; font-size: 14px;">Find your fit</span> <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+         </div>
+        </div>
+       </article>
+       <article data-route="scholarships" tabindex="0" role="button" aria-label="Open Scholarships page" data-template-id="card-3" class="canva-card feature-card rounded-[24px] overflow-hidden" style="background: rgb(255, 253, 248);">
+        <div class="overflow-hidden h-56"><img data-template-id="card-3-image" loading="lazy" class="canva-image w-full h-full object-cover" src="https://images.pexels.com/photos/7723797/pexels-photo-7723797.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="A college graduation card with dollar bills in a mint green envelope on a white surface.">
+        </div>
+        <div class="p-6">
+         <div class="flex items-center justify-between gap-4 mb-5">
+          <p data-template-id="card-3-label" class="canva-text uppercase tracking-[.16em] text-xs font-semibold" style="color: rgb(120, 144, 127); font-weight: 700; font-style: normal; font-size: 11px;">Fund</p><span class="w-10 h-10 rounded-full bg-[#e9f4d4] flex items-center justify-center"> <i data-lucide="graduation-cap" class="w-5 h-5 text-[#2f6f56]"></i> </span>
+         </div>
+         <h3 data-template-id="card-3-title" class="canva-text heading-font leading-tight" style="color: rgb(21, 53, 44); font-weight: 700; font-style: normal; font-size: 30px;">Scholarships</h3>
+         <p data-template-id="card-3-description" class="canva-text mt-3 leading-7" style="color: rgb(105, 121, 111); font-weight: 400; font-style: normal; font-size: 16px; line-height: 1.55;">Discover funding opportunities that can help make your next chapter possible.</p>
+         <div class="mt-6 flex items-center gap-2 text-[#2f6f56] font-semibold text-sm"><span data-template-id="card-3-link" class="canva-text" style="color: rgb(47, 111, 86); font-weight: 700; font-style: normal; font-size: 14px;">See opportunities</span> <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+         </div>
+        </div>
+       </article>
+      </div>
+     </div>
+    </section>
+   </div>
+   <div id="businessIdeasView" class="page-view">
+    <section class="detail-hero w-full px-5 md:px-8 lg:px-12 py-16 md:py-24">
+     <div class="max-w-7xl mx-auto"><a href="#home" class="inline-flex items-center gap-2 text-[#2f6f56] font-semibold mb-10 hover:opacity-75 transition"> <i data-lucide="arrow-left" class="w-4 h-4"></i> <span data-template-id="business-back-link" class="canva-text" style="color: rgb(47, 111, 86); font-weight: 700; font-style: normal; font-size: 16px;">Back to explore</span> </a>
+      <div class="grid lg:grid-cols-[.95fr_1.05fr] gap-12 lg:gap-16 items-center">
+       <div>
+        <p data-template-id="business-page-eyebrow" class="canva-text uppercase tracking-[.18em] font-semibold text-sm mb-4" style="color: rgb(47, 111, 86); font-weight: 700; font-style: normal; font-size: 16px;">Start with what sparks you</p>
+        <h1 data-template-id="business-page-title" class="canva-text heading-font tracking-[-0.04em] leading-[1.02]" style="color: rgb(21, 53, 44); font-weight: 700; font-style: normal; font-size: 58px; line-height: 1.03;">Your best ideas might already be closer than you think.</h1>
+        <p data-template-id="business-page-description" class="canva-text mt-6 max-w-xl leading-8" style="color: rgb(95, 112, 103); font-weight: 400; font-style: normal; font-size: 18px; line-height: 1.65;">Explore business ideas rooted in your interests, strengths, and the problems you care enough to solve.</p><button type="button" data-template-id="business-page-cta" class="canva-button focus-ring mt-8 inline-flex items-center gap-3 rounded-full px-7 py-4 font-semibold transition hover:-translate-y-0.5 hover:shadow-lg" style="background: rgb(47, 111, 86); color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">Find your idea</button>
+       </div>
+       <div class="relative detail-image-wrap">
+        <div class="relative z-10 rounded-[26px] overflow-hidden shadow-[0_22px_55px_rgba(21,53,44,.14)]"><img data-template-id="business-page-image" loading="lazy" class="canva-image w-full h-[430px] md:h-[520px] object-cover" src="https://images.pexels.com/photos/6803532/pexels-photo-6803532.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280" alt="Team members brainstorming at work discussing a business strategy on a whiteboard.">
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+    <section class="w-full px-5 md:px-8 lg:px-12 py-20">
+     <div class="max-w-7xl mx-auto">
+      <div class="max-w-2xl mb-10">
+       <p data-template-id="business-section-eyebrow" class="canva-text uppercase tracking-[.18em] font-semibold text-sm mb-4" style="color: rgb(47, 111, 86); font-weight: 700; font-style: normal; font-size: 16px;">Build with intention</p>
+       <h2 data-template-id="business-section-title" class="canva-text heading-font tracking-[-0.03em] leading-tight" style="color: rgb(21, 53, 44); font-weight: 700; font-style: normal; font-size: 42px; line-height: 1.1;">A better way to discover what you could create.</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+       <article data-template-id="business-mini-1" class="canva-card mini-card rounded-[22px] p-6" style="background: rgb(255, 253, 248);">
+        <div class="w-12 h-12 rounded-full bg-[#e9f4d4] flex items-center justify-center mb-5">
+         <i data-lucide="sparkles" class="w-5 h-5 text-[#2f6f56]"></i>
+        </div>
+        <h3 data-template-id="business-mini-1-title" class="canva-text heading-font" style="color: rgb(21, 53, 44); font-weight: 700; font-style: normal; font-size: 24px;">Start from your strengths</h3>
+        <p data-template-id="business-mini-1-text" class="canva-text mt-3 leading-7" style="color: rgb(104, 121, 112); font-weight: 400; font-style: normal; font-size: 16px; line-height: 1.55;">Turn what comes naturally to you into ideas worth testing.</p>
+       </article>
+       <article data-template-id="business-mini-2" class="canva-card mini-card rounded-[22px] p-6" style="background: rgb(255, 253, 248);">
+        <div class="w-12 h-12 rounded-full bg-[#e9f4d4] flex items-center justify-center mb-5">
+         <i data-lucide="users" class="w-5 h-5 text-[#2f6f56]"></i>
+        </div>
+        <h3 data-template-id="business-mini-2-title" class="canva-text heading-font" style="color: rgb(21, 53, 44); font-weight: 700; font-style: normal; font-size: 24px;">Spot real needs</h3>
+        <p data-template-id="business-mini-2-text" class="canva-text mt-3 leading-7" style="color: rgb(104, 121, 112); font-weight: 400; font-style: normal; font-size: 16px; line-height: 1.55;">Notice the everyday frustrations, gaps, and opportunities around you.</p>
+       </article>
+       <article data-template-id="business-mini-3" class="canva-card mini-card rounded-[22px] p-6" style="background: rgb(255, 253, 248);">
+        <div class="w-12 h-12 rounded-full bg-[#e9f4d4] flex items-center justify-center mb-5">
+         <i data-lucide="rocket" class="w-5 h-5 text-[#2f6f56]"></i>
+        </div>
+        <h3 data-template-id="business-mini-3-title" class="canva-text heading-font" style="color: rgb(21, 53, 44); font-weight: 700; font-style: normal; font-size: 24px;">Take one small step</h3>
+        <p data-template-id="business-mini-3-text" class="canva-text mt-3 leading-7" style="color: rgb(104, 121, 112); font-weight: 400; font-style: normal; font-size: 16px; line-height: 1.55;">Move from idea to experiment with a next step that feels possible.</p>
+       </article>
+      </div>
+     </div>
+    </section>
+   </div>
+   <div id="careerMatchView" class="page-view">
+    <section class="detail-hero w-full px-5 md:px-8 lg:px-12 py-16 md:py-24">
+     <div class="max-w-7xl mx-auto"><a href="#home" class="inline-flex items-center gap-2 text-[#2f6f56] font-semibold mb-10 hover:opacity-75 transition"> <i data-lucide="arrow-left" class="w-4 h-4"></i> <span data-template-id="career-back-link" class="canva-text" style="color: rgb(47, 111, 86); font-weight: 700; font-style: normal; font-size: 16px;">Back to explore</span> </a>
+      <div class="grid lg:grid-cols-[.95fr_1.05fr] gap-12 lg:gap-16 items-center">
+       <div>
+        <p data-template-id="career-page-eyebrow" class="canva-text uppercase tracking-[.18em] font-semibold text-sm mb-4" style="color: rgb(47, 111, 86); font-weight: 700; font-style: normal; font-size: 16px;">Find work that fits</p>
+        <h1 data-template-id="career-page-title" class="canva-text heading-font tracking-[-0.04em] leading-[1.02]" style="color: rgb(21, 53, 44); font-weight: 700; font-style: normal; font-size: 58px; line-height: 1.03;">A career path should feel like more than a guess.</h1>
+        <p data-template-id="career-page-description" class="canva-text mt-6 max-w-xl leading-8" style="color: rgb(95, 112, 103); font-weight: 400; font-style: normal; font-size: 18px; line-height: 1.65;">Discover careers that connect with how you think, what you value, and the life you want to build.</p><button type="button" data-template-id="career-page-cta" class="canva-button focus-ring mt-8 inline-flex items-center gap-3 rounded-full px-7 py-4 font-semibold transition hover:-translate-y-0.5 hover:shadow-lg" style="background: rgb(47, 111, 86); color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">Explore matches</button>
+       </div>
+       <div class="relative detail-image-wrap">
+        <div class="relative z-10 rounded-[26px] overflow-hidden shadow-[0_22px_55px_rgba(21,53,44,.14)]"><img data-template-id="career-page-image" loading="lazy" class="canva-image w-full h-[430px] md:h-[520px] object-cover" src="https://images.pexels.com/photos/9050607/pexels-photo-9050607.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280" alt="Professional black woman in business attire smiling during a meeting indoors.">
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+    <section class="w-full px-5 md:px-8 lg:px-12 py-20">
+     <div class="max-w-7xl mx-auto">
+      <div class="max-w-2xl mb-10">
+       <p data-template-id="career-section-eyebrow" class="canva-text uppercase tracking-[.18em] font-semibold text-sm mb-4" style="color: rgb(47, 111, 86); font-weight: 700; font-style: normal; font-size: 16px;">Make it personal</p>
+       <h2 data-template-id="career-section-title" class="canva-text heading-font tracking-[-0.03em] leading-tight" style="color: rgb(21, 53, 44); font-weight: 700; font-style: normal; font-size: 42px; line-height: 1.1;">Good direction starts with knowing yourself.</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+       <article data-template-id="career-mini-1" class="canva-card mini-card rounded-[22px] p-6" style="background: rgb(255, 253, 248);">
+        <div class="w-12 h-12 rounded-full bg-[#e9f4d4] flex items-center justify-center mb-5">
+         <i data-lucide="heart" class="w-5 h-5 text-[#2f6f56]"></i>
+        </div>
+        <h3 data-template-id="career-mini-1-title" class="canva-text heading-font" style="color: rgb(21, 53, 44); font-weight: 700; font-style: normal; font-size: 24px;">Values first</h3>
+        <p data-template-id="career-mini-1-text" class="canva-text mt-3 leading-7" style="color: rgb(104, 121, 112); font-weight: 400; font-style: normal; font-size: 16px; line-height: 1.55;">See which roles reflect what matters most to you.</p>
+       </article>
+       <article data-template-id="career-mini-2" class="canva-card mini-card rounded-[22px] p-6" style="background: rgb(255, 253, 248);">
+        <div class="w-12 h-12 rounded-full bg-[#e9f4d4] flex items-center justify-center mb-5">
+         <i data-lucide="compass" class="w-5 h-5 text-[#2f6f56]"></i>
+        </div>
+        <h3 data-template-id="career-mini-2-title" class="canva-text heading-font" style="color: rgb(21, 53, 44); font-weight: 700; font-style: normal; font-size: 24px;">Strengths in focus</h3>
+        <p data-template-id="career-mini-2-text" class="canva-text mt-3 leading-7" style="color: rgb(104, 121, 112); font-weight: 400; font-style: normal; font-size: 16px; line-height: 1.55;">Understand the talents and patterns that already make you stand out.</p>
+       </article>
+       <article data-template-id="career-mini-3" class="canva-card mini-card rounded-[22px] p-6" style="background: rgb(255, 253, 248);">
+        <div class="w-12 h-12 rounded-full bg-[#e9f4d4] flex items-center justify-center mb-5">
+         <i data-lucide="briefcase-business" class="w-5 h-5 text-[#2f6f56]"></i>
+        </div>
+        <h3 data-template-id="career-mini-3-title" class="canva-text heading-font" style="color: rgb(21, 53, 44); font-weight: 700; font-style: normal; font-size: 24px;">Paths you can picture</h3>
+        <p data-template-id="career-mini-3-text" class="canva-text mt-3 leading-7" style="color: rgb(104, 121, 112); font-weight: 400; font-style: normal; font-size: 16px; line-height: 1.55;">Explore opportunities that feel realistic, energizing, and worth pursuing.</p>
+       </article>
+      </div>
+     </div>
+    </section>
+   </div>
+   <div id="scholarshipsView" class="page-view">
+    <section class="detail-hero w-full px-5 md:px-8 lg:px-12 py-16 md:py-24">
+     <div class="max-w-7xl mx-auto"><a href="#home" class="inline-flex items-center gap-2 text-[#2f6f56] font-semibold mb-10 hover:opacity-75 transition"> <i data-lucide="arrow-left" class="w-4 h-4"></i> <span data-template-id="scholarship-back-link" class="canva-text" style="color: rgb(47, 111, 86); font-weight: 700; font-style: normal; font-size: 16px;">Back to explore</span> </a>
+      <div class="grid lg:grid-cols-[.95fr_1.05fr] gap-12 lg:gap-16 items-center">
+       <div>
+        <p data-template-id="scholarship-page-eyebrow" class="canva-text uppercase tracking-[.18em] font-semibold text-sm mb-4" style="color: rgb(47, 111, 86); font-weight: 700; font-style: normal; font-size: 16px;">Open more doors</p>
+        <h1 data-template-id="scholarship-page-title" class="canva-text heading-font tracking-[-0.04em] leading-[1.02]" style="color: rgb(21, 53, 44); font-weight: 700; font-style: normal; font-size: 58px; line-height: 1.03;">The right opportunity can change what feels possible.</h1>
+        <p data-template-id="scholarship-page-description" class="canva-text mt-6 max-w-xl leading-8" style="color: rgb(95, 112, 103); font-weight: 400; font-style: normal; font-size: 18px; line-height: 1.65;">Find scholarship opportunities that better match your story, goals, and next chapter.</p><button type="button" data-template-id="scholarship-page-cta" class="canva-button focus-ring mt-8 inline-flex items-center gap-3 rounded-full px-7 py-4 font-semibold transition hover:-translate-y-0.5 hover:shadow-lg" style="background: rgb(47, 111, 86); color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">Find opportunities</button>
+       </div>
+       <div class="relative detail-image-wrap">
+        <div class="relative z-10 rounded-[26px] overflow-hidden shadow-[0_22px_55px_rgba(21,53,44,.14)]"><img data-template-id="scholarship-page-image" loading="lazy" class="canva-image w-full h-[430px] md:h-[520px] object-cover" src="https://images.pexels.com/photos/7972781/pexels-photo-7972781.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1280" alt="A happy graduate in cap and gown celebrates success with a diploma in hand, symbolizing achievement.">
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+    <section class="w-full px-5 md:px-8 lg:px-12 py-20">
+     <div class="max-w-7xl mx-auto">
+      <div class="max-w-2xl mb-10">
+       <p data-template-id="scholarship-section-eyebrow" class="canva-text uppercase tracking-[.18em] font-semibold text-sm mb-4" style="color: rgb(47, 111, 86); font-weight: 700; font-style: normal; font-size: 16px;">Search smarter</p>
+       <h2 data-template-id="scholarship-section-title" class="canva-text heading-font tracking-[-0.03em] leading-tight" style="color: rgb(21, 53, 44); font-weight: 700; font-style: normal; font-size: 42px; line-height: 1.1;">Make the process feel a little less overwhelming.</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+       <article data-template-id="scholarship-mini-1" class="canva-card mini-card rounded-[22px] p-6" style="background: rgb(255, 253, 248);">
+        <div class="w-12 h-12 rounded-full bg-[#e9f4d4] flex items-center justify-center mb-5">
+         <i data-lucide="search" class="w-5 h-5 text-[#2f6f56]"></i>
+        </div>
+        <h3 data-template-id="scholarship-mini-1-title" class="canva-text heading-font" style="color: rgb(21, 53, 44); font-weight: 700; font-style: normal; font-size: 24px;">Find a better fit</h3>
+        <p data-template-id="scholarship-mini-1-text" class="canva-text mt-3 leading-7" style="color: rgb(104, 121, 112); font-weight: 400; font-style: normal; font-size: 16px; line-height: 1.55;">Look beyond the obvious and discover opportunities aligned with your journey.</p>
+       </article>
+       <article data-template-id="scholarship-mini-2" class="canva-card mini-card rounded-[22px] p-6" style="background: rgb(255, 253, 248);">
+        <div class="w-12 h-12 rounded-full bg-[#e9f4d4] flex items-center justify-center mb-5">
+         <i data-lucide="file-text" class="w-5 h-5 text-[#2f6f56]"></i>
+        </div>
+        <h3 data-template-id="scholarship-mini-2-title" class="canva-text heading-font" style="color: rgb(21, 53, 44); font-weight: 700; font-style: normal; font-size: 24px;">Tell your story well</h3>
+        <p data-template-id="scholarship-mini-2-text" class="canva-text mt-3 leading-7" style="color: rgb(104, 121, 112); font-weight: 400; font-style: normal; font-size: 16px; line-height: 1.55;">Shape applications around the experiences that make you memorable.</p>
+       </article>
+       <article data-template-id="scholarship-mini-3" class="canva-card mini-card rounded-[22px] p-6" style="background: rgb(255, 253, 248);">
+        <div class="w-12 h-12 rounded-full bg-[#e9f4d4] flex items-center justify-center mb-5">
+         <i data-lucide="calendar-check" class="w-5 h-5 text-[#2f6f56]"></i>
+        </div>
+        <h3 data-template-id="scholarship-mini-3-title" class="canva-text heading-font" style="color: rgb(21, 53, 44); font-weight: 700; font-style: normal; font-size: 24px;">Stay ahead</h3>
+        <p data-template-id="scholarship-mini-3-text" class="canva-text mt-3 leading-7" style="color: rgb(104, 121, 112); font-weight: 400; font-style: normal; font-size: 16px; line-height: 1.55;">Keep track of the deadlines and details that matter most.</p>
+       </article>
+      </div>
+     </div>
+    </section>
+   </div>
+  </main>
+  <footer class="w-full px-5 md:px-8 lg:px-12 py-8">
+   <div class="max-w-7xl mx-auto border-t border-[#d7ded4] pt-6 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+    <p data-template-id="footer-brand" class="canva-text heading-font font-semibold" style="color: rgb(21, 53, 44); font-weight: 700; font-style: normal; font-size: 22px;">StudentLaunch</p>
+    <p data-template-id="footer-note" class="canva-text text-sm" style="color: rgb(117, 132, 123); font-weight: 400; font-style: normal; font-size: 14px;">Helping students turn possibility into direction.</p>
+   </div>
+  </footer>
+  <script src="/_sdk/editing_sdk.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+
+      const views = {
+        home: document.getElementById('homeView'),
+        'business-ideas': document.getElementById('businessIdeasView'),
+        'career-match': document.getElementById('careerMatchView'),
+        scholarships: document.getElementById('scholarshipsView')
+      };
+
+      function showRoute() {
+        const route = window.location.hash.replace('#', '') || 'home';
+        const activeRoute = views[route] ? route : 'home';
+
+        Object.values(views).forEach(view => view.classList.remove('is-active'));
+        views[activeRoute].classList.add('is-active');
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      const scrollToDiscover = () => {
+        if (!document.getElementById('homeView').classList.contains('is-active')) {
+          window.location.hash = 'home';
+          setTimeout(() => {
+            document.getElementById('discover').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 150);
+        } else {
+          document.getElementById('discover').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      };
+
+      document.getElementById('quizButton').addEventListener('click', scrollToDiscover);
+      document.getElementById('headerCta').addEventListener('click', scrollToDiscover);
+
+      document.querySelectorAll('.feature-card').forEach(card => {
+        const openCard = () => {
+          window.location.hash = card.dataset.route;
+        };
+
+        card.addEventListener('click', openCard);
+        card.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            openCard();
+          }
+        });
+      });
+
+      window.addEventListener('hashchange', showRoute);
+      showRoute();
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a0f7906c035978ff',t:'MTc4MjA5MjYyNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
+</body></html>
